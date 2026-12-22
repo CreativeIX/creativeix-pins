@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+(async()=>{
+  const names=(location.hash.slice(1)||'').split(',').filter(Boolean);
+  const out=[];
+  for(const n of names){
+    const r=await fetch('pod-instagram/'+n); const b=await r.blob(); out.push({name:n,blob:b});
+  }
+  if(window.opener){window.opener.postMessage({ixRelay:true,files:out},'*'); document.body.textContent='sent '+out.length;}
+  else document.body.textContent='no opener';
+})();
+</script>
